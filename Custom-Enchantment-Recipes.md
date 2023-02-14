@@ -6,7 +6,7 @@ All enchantment recipes are data-based, meaning you don't need a 3rd-party mod i
 
 An enchantment recipe contains a few properties:
 
-- `ingredients` (**array**): the item ingredients used for the recipe. must contain at least 1, but no more than 4
+- `ingredients` (**array**): the item ingredients used for the recipe. **must contain at least 1, but no more than 4**
   - `ingredient` (**object**):
     - `item` (**string**): an item ID
     - `tag` (**string**): an item tag
