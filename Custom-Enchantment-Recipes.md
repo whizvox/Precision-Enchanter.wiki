@@ -1,8 +1,6 @@
-# Custom Enchantment Recipes
-
 ***Important Note**: While the following information is theoretically correct, it has not yet been properly tested if this will work in the context of changing mod-default recipes or adding recipes for enchantments from other mods. If you encounter any issues, please [raise an issue](https://github.com/whizvox/Precision-Enchanter/issues) with all the details you can.*
 
-All enchantment recipes are data-based, meaning you don't need a 3rd-party mod in order to add more or even change enchantment recipes. All JSON files that define an enchantment recipe must be located in `data/<namespace>/enchantment_recipes`. The `<namespace>` part can be anything if you're not making an addon mod, but preferably it should be the mod ID of this mod, `precisionenchanter`, for consistency.
+All enchantment recipes are data-based, meaning you don't need a 3rd-party mod in order to add more or even change enchantment recipes. All JSON files that define an enchantment recipe must be located in `data/<namespace>/enchantment_recipes`. The `<namespace>` part can be anything if you're not making an addon mod, but preferably it should be the mod ID of this mod, `precisionenchanter`. This is both to ensure consistency, and because trying to use the vanilla `minecraft` namespace, or no namespace at all, will result in a bunch of annoying warnings being printed to the logs.
 
 ## High-Level Description
 
