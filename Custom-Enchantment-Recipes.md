@@ -1,8 +1,23 @@
-***Important Note**: While the following information is theoretically correct, it has not yet been properly tested if this will work in the context of changing mod-default recipes or adding recipes for enchantments from other mods. If you encounter any issues, please [raise an issue](https://github.com/whizvox/Precision-Enchanter/issues) with all the details you can.*
+# Paths
 
-All enchantment recipes are data-based, meaning you don't need a 3rd-party mod in order to add more or even change enchantment recipes. All JSON files that define an enchantment recipe must be located in `data/<namespace>/enchantment_recipes`. The `<namespace>` part can be anything if you're not making an addon mod, but preferably it should be the mod ID of this mod, `precisionenchanter`. This is both to ensure consistency, and because trying to use the vanilla `minecraft` namespace, or no namespace at all, will result in a bunch of annoying warnings being printed to the logs.
+All enchantment recipes are data-based, meaning you don't need a 3rd-party mod in order to add more or even change enchantment recipes. All JSON files that define an enchantment recipe must have a file path of `data/<namespace>/enchantment_recipes/<recipe ID>.json`, where the `<namespace>` is the namespace, and `<recipe ID>` is the recipe ID.
 
-## High-Level Description
+## Namespaces
+A namespace is essentially a sort of identification string that is unique to the corresponding project. Everything in vanilla Minecraft uses the `minecraft` namespace. This mod uses the `precisionenchanter` namespace. Namespaces in the Minecraft codebase must contain only lowercase alphabetic letters, numbers, or underscores (`_`).
+
+## Recipe IDs
+
+Work on later!
+
+## Paths for Non-Conflicting New Recipes
+
+The namespace should be unique to your project. If this project is a mod, the namespace should be the mod ID. If the project is a standalone datapack, then the namespace should include the project name somehow (i.e. a datapack named "Really Cool Minecraft" should have a namespace like `reallycoolminecraft`). The recipe ID doesn't really matter, as long as its valid, but it should reflect the enchantment and level.
+
+## Paths for Replacing Pre-Existing Recipes
+
+If you want to replace a pre-existing recipe, the path should match that of the recipe you want to replace. So if the full recipe ID is `precisionenchanter:aqua_affinity_1`, then the file path should be `data/precisionenchanter/enchanting_recipes/aqua_affinity_1.json`. You can see the recipe IDs that this mod defines [here](https://github.com/whizvox/Precision-Enchanter/tree/main/src/generated/resources/data/precisionenchanter/enchantment_recipes).
+
+# Enchantment Recipe JSON Format
 
 An enchantment recipe contains a few properties:
 
@@ -16,7 +31,7 @@ An enchantment recipe contains a few properties:
   - `enchantment` (**string**): the ID of the resulting enchantment
   - `level` (**int**): the level of the resulting enchantment instance, starting from 1 (i.e. Sharpness I needs a `level` of 1)
 
-## The `ingredient` Property
+# The `ingredient` Property
 
 The `ingredient` object is actually a vanilla Minecraft type, but isn't documented very clearly on the wiki, so here's my simple explanation. An ingredient can be defined by either an item ID or an [item tag](https://minecraft.fandom.com/wiki/Tag#Item_tags). If an ingredient should match to only a single item, then the item ID variant is to be used:
 
@@ -28,9 +43,9 @@ If an ingredient should match to a group of items, then the item tag variant mus
 - tag ingredient (**object**)
   - `tag` (**string**): an item tag
 
-I don't know what happens if you define both the `item` and `tag` properties, but please don't do it.
+Please don't define both the `item` and `tag` properties in a single ingredient. This will result in the file being skipped.
 
-## Example
+# Example
 
 Here's a good example recipe from the mod:
 
