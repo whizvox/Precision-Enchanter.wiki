@@ -49,7 +49,7 @@ A "condition" is a, well, condition that must be met for a recipe to be register
 ### `tag_exists`
 
 - Whether the specified item tag has at least 1 item
-- This condition is lazily deferred
+- This condition is deferred, as is relies on the tag registry
 - Parameter(s):
   - `tag` (**string**): The ID of the item tag
 
@@ -64,7 +64,7 @@ A "condition" is a, well, condition that must be met for a recipe to be register
 
 - Whether the specified CoFH Core-based enchantment is enabled
 - Tests true if CoFH Core is not loaded and for any non-CoFH Core-based enchantment
-- This condition is lazily deferred
+- This condition is deferred, as it relies the reading of server-side configuration files
 - Parameter(s):
   - `enchantment` (**string**): The ID of the enchantment
 
