@@ -21,6 +21,9 @@ If you want to replace a pre-existing recipe, the path should match that of the 
 
 An enchantment recipe contains a few properties:
 
+- `conditions` (**array**): any conditions that must be met for the recipe to be registered (optional)
+  - `condition` (**string**): the name of the condition (see below)
+  - `<condition paramters...>`
 - `ingredients` (**array**): the item ingredients used for the recipe. **must contain at least 1, but no more than 4**
   - `ingredient` (**object**):
     - `item` (**string**): an item ID
@@ -30,6 +33,85 @@ An enchantment recipe contains a few properties:
 - `result` (**object**): the resulting enchantment
   - `enchantment` (**string**): the ID of the resulting enchantment
   - `level` (**int**): the level of the resulting enchantment instance, starting from 1 (i.e. Sharpness I needs a `level` of 1)
+
+# Conditions
+
+A "condition" is a, well, condition that must be met for a recipe to be registered. If a condition fails, then the accompanying recipe is not registered.
+
+## List of Conditions
+
+### `mod_loaded`
+
+- Whether the specified mod is loaded
+- Parameter(s):
+  - `mod_id` (**string**): The ID of the mod to check
+
+### `tag_exists`
+
+- Whether the specified item tag has at least 1 item
+- This condition is lazily deferred
+- Parameter(s):
+  - `tag` (**string**): The ID of the item tag
+
+### `apotheosis_module`
+
+- Whether the specified Apotheosis module is enabled
+- Tests false Apotheosis is not loaded or if no such module exists
+- Parameter(s):
+  - `module` (**string**): One of `spawner`, `garden`, `adventure`, `enchanting`, `potion`, or `village`
+
+### `cofh_enabled`
+
+- Whether the specified CoFH Core-based enchantment is enabled
+- Tests true if CoFH Core is not loaded and for any non-CoFH Core-based enchantment
+- This condition is lazily deferred
+- Parameter(s):
+  - `enchantment` (**string**): The ID of the enchantment
+
+### `not`
+
+- Inverts the result of the specified condition
+- Deferred if the specified term is deferred
+- Parameter(s):
+  - `term` (**object**): The condition to invert
+
+## `and`
+
+- Whether all conditions test true
+- Deferred if any of the conditions are deferred
+- Parameter(s):
+  - `terms` (**array**): An array of condition objects
+
+## `or`
+
+- Whether at least 1 condition tests true
+- Deferred if any of the conditions are deferred
+- Parameter(s):
+  - `terms` (**array**): An array of condition objects
+
+## `xor`
+
+- Whether all conditions test the same
+- Deferred if any of the conditions are deferred
+- Parameter(s):
+  - `terms` (**array**): An array of condition objects
+
+## Deferred Conditions
+
+Some conditions cannot be tested immediately for one reason or another. For instance, the `tag_exists` condition relies on checking the tag registry, which isn't actually done until after enchantment recipes are loaded. For this reason, the testing of some conditions must be deferred until after the initial server data load process. Any conditions that are marked as "deferred" follow this special rule, and will test true upon initial data load.
+
+Here's the timeline of events:
+
+1. Server data loading begins
+2. Enchantment recipes are scheduled to load
+3. Any recipes that test true and have a deferred condition are put in a deferred list
+4. Server data loading is finished
+5. Some process wants to access an enchantment recipe
+6. If there are any recipes in the deferred list, they are all tested properly
+7. All recipes that fail their condition are removed from the registry
+8. The deferred list is cleared
+
+Now you can see why the official moniker is "lazily deferred", as the deferral isn't actually done until necessary.
 
 # The `ingredient` Property
 
