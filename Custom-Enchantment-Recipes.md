@@ -1,13 +1,16 @@
 # Paths
 
-All enchantment recipes are data-based, meaning you don't need a 3rd-party mod in order to add more or even change enchantment recipes. All JSON files that define an enchantment recipe must have a file path of `data/<namespace>/enchantment_recipes/<recipe ID>.json`, where the `<namespace>` is the namespace, and `<recipe ID>` is the recipe ID.
+All enchantment recipes are data-based, meaning you don't need a 3rd-party mod in order to add more or even change enchantment recipes. All JSON files that define an enchantment recipe must have a file path of `data/<namespace>/enchantment_recipes/<path>.json`, where `<namespace>:<path>` is the recipe ID.
 
 ## Namespaces
-A namespace is essentially a sort of identification string that is unique to the corresponding project. Everything in vanilla Minecraft uses the `minecraft` namespace. This mod uses the `precisionenchanter` namespace. Namespaces in the Minecraft codebase must contain only lowercase alphabetic letters, numbers, or underscores (`_`).
+
+A namespace is essentially a sort of identification string that is unique to the corresponding project. Everything in vanilla Minecraft uses the `minecraft` namespace. This mod uses the `precisionenchanter` namespace. Namespaces in the Minecraft codebase must contain only lowercase alphabetic letters, numbers, or underscores (`_`). Anything that doesn't conform to these restrictions will most likely not work!
 
 ## Recipe IDs
 
-Work on later!
+The ID for a recipe has 2 components to it: a namespace, as mentioned above, and a path. Here's an example of a recipe ID: `precisionenchanter:feather_falling_3`. In this example, `precisionenchanter` is the namespace, and `feather_falling_3` is the path. The path must follow the same naming convention as a namespace: only lowercase letters, numbers, or underscores (`_`). However, paths can also support forward slashes (`/`), which correlates to the folder in which the JSON file is located.
+
+For example, recipes for all vanilla enchantments are stored in the `data/precisionenchanter/enchantment_recipes` folder, and thus do not contain any slashes. However, recipes for supported mods, such as Twilight Forest, are stored in `data/precisionenchanter/enchantment_recipes/twilightforest`. The JSON file containing the recipe for that mod's Chill Aura I enchantment is located at `data/precisionenchanter/enchantment_recipes/twilightforest/chill_aura_1.json`, and thus has a recipe ID of  `precisionenchanter:twilightforest/chill_aura_1`.
 
 ## Paths for Non-Conflicting New Recipes
 
@@ -115,17 +118,30 @@ Now you can see why the official moniker is "lazily deferred", as the deferral i
 
 # The `ingredient` Property
 
-The `ingredient` object is actually a vanilla Minecraft type, but isn't documented very clearly on the wiki, so here's my simple explanation. An ingredient can be defined by either an item ID or an [item tag](https://minecraft.fandom.com/wiki/Tag#Item_tags). If an ingredient should match to only a single item, then the item ID variant is to be used:
+The `ingredient` object can be one of a few different things. An ingredient can be an item, an [item tag](https://minecraft.fandom.com/wiki/Tag#Item_tags), an item with partially-defined NBT data, or a few other things, [which you can read all about here](https://docs.minecraftforge.net/en/1.20.1/resources/server/recipes/ingredients/). What's listed below isn't an exhaustive list, but contains the most commonly-used options.
 
-- item ingredient (**object**)
-  - `item` (**string**): an item ID
+If an ingredient should match only one item, use the item type. Here's an example:
 
-If an ingredient should match to a group of items, then the item tag variant must be used:
 
-- tag ingredient (**object**)
-  - `tag` (**string**): an item tag
+    "ingredient": {
+      "item": "minecraft:diamond"
+    }
 
-Please don't define both the `item` and `tag` properties in a single ingredient. This will result in the file being skipped.
+If an ingredient should match to a group of items, use the item tag type. Here's an example:
+
+    "ingredient": {
+      "tag": "forge:gems/diamond"
+    }
+
+If an ingredient should contain NBT data, use the partial NBT type. Use a program like [NBT Studio](https://github.com/tryashtar/nbt-studio) to dumb the NBT data of an item. Here's an example:
+
+    "ingredient": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"minecraft:sharpness\",lvl:1s}]}"
+    }
+
+Note there's also a "strict" NBT type, but with how many mods like to insert their own NBT data into other items, it's best to use the partial NBT type unless you know what you're doing.
 
 # Example
 
